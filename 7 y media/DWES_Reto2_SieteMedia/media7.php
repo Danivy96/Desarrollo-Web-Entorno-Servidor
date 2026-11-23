@@ -33,15 +33,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     //$total = puntuacion($mano);
 
-    $validos = jugadoresValidos(($puntuaciones));
-    $mejores = ganadoresPorPuntos($puntuaciones, $validos);
-    $jugadoresGanadores = ganadores($puntuaciones, $validos, $mejores);
+    $validos = jugadoresValidos(($validos));
+    $ganadoresBoteMax = ganadoresPuntMax($jugMax);
 
 
-    var_dump($jugadores, $numCartas, $apuesta);
-    var_dump($manos);
-    echo ("Puntuación de los jugadores");
-    var_dump($puntuaciones);
+    echo "Jugadores: ";
+    var_dump(infoJugador($jugadores));
+
+    echo "Válidos para premio: ";
+    var_dump(array_column($validos, "nombre", "nombre"));
+
+    echo "Ganadores del bote: ";
+    var_dump(array_column($ganadoresBoteMax, "nombre"));
+
 
     //var_dump("Total: " . $total);
 

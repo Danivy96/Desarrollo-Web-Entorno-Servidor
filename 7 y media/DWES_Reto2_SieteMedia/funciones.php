@@ -3,15 +3,15 @@
 //para generar una baraja
 function crearBaraja()
 {
-    $palos = ["C", "D", "P", "T"];
-    $figuras = ["A", "2", "3", "4", "5", "6", "7", "J", "Q", "K"];
     $baraja = [];
 
-    foreach ($palos as $palo) {
-        foreach ($figuras as $figura) {
-            $baraja[] = ["palo" => $palo, "figura" => $figura, "valor" => valorC($figura)];
-        }
-    }
+    foreach(["C", "D", "P", "T"] as $palo);
+    foreach  (["1", "2", "3", "4", "5", "6", "7", "J", "Q", "K"]as $figura);
+
+    $baraja[] = [
+        "carta" => $figura . $palo,
+        "valor" => valorC($figura)
+    ];
     shuffle($baraja); //mezcla la baraja generada, igual que el bombo
     return $baraja;
 }
@@ -19,9 +19,6 @@ function crearBaraja()
 //para poner los valorers a las cartas, 
 function valorC($figura)
 {
-    if ($figura == 'A') {
-        return 1;
-    }
     if (in_array($figura, ['J', 'Q', 'K'])) {
         return 0.5;
     }
@@ -40,6 +37,18 @@ function restarC(array $baraja, $numC)
 {
     return array_slice($baraja, $numC);
 }
+
+//Resumen de cada jugador, nombre y carts
+function infoJugador($jugadores)
+{
+    $info = [];
+    foreach ($jugadores as $jugador){
+        $cartas = implode(" ", array_column($jugador["mano"],"carta"));
+        $info[] = $jugador["nombre"]. " |   mano: ". $cartas . "    |   puntuación =  " . $jugador["puntos"];
+    }
+    return $info;
+}
+
 
 //para puntuar el resultado según el valor de la carta
 //suma las posiciones del array
@@ -64,19 +73,19 @@ function jugadoresValidos(array $jugadores)
 function ganadoresPuntMax(array $validos)
 {
     //para que no falle si no hay nada en $validos
-    if (count($validos) == 0){
+    if (count($validos) == 0) {
         return [];
     }
     //aprovecha el array de validos para coger al jugador con máxma puntuación, puede haber más de uno
-    $mejor = max(array_column($validos,"puntos"));
-    
+    $mejor = max(array_column($validos, "puntos"));
+
     $jugMax = [];
     foreach ($validos as $jugador) {
         if ($jugador["puntos"] == $mejor) {
             $jugMax[] = $jugador;
         }
     }
-    return $jugMax; 
+    return $jugMax;
 }
 
 /*
@@ -102,7 +111,7 @@ function ganadoresPorPuntos(array $puntuaciones, array $validos)
     //alternativa, cogo la posición (key) de los que están <= 7.5
     /*$jugadorLegible = array_values(array_filter($puntuaciones, fn($posicion) => $posicion <= 7.5));
     return $jugadorLegible;
-    
+
 }
 */
 /*
