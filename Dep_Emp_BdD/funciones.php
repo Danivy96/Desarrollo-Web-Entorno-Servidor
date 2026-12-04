@@ -22,7 +22,7 @@ function regDep($conn, $cod_dpto, $nom_dpto)
     $stmt->execute();
 }
 
-function regEmp($conn, $dni, $nombre, $ap1, $ap2, $fecnac, $sal): void
+function regEmp($conn, $dni, $nombre, $ap1, $ap2, $fecnac, $sal)
 {
     //Evitar inyección de código con prepare y bind parameters
     $stmt = $conn->prepare(

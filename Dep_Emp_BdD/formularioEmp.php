@@ -3,42 +3,28 @@ include './funciones.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
-    $accion = $_POST['enviarReg'] ?? '';
-    $conn = null;
-    $mensaje ="";
+    $mensaje = "";
 
     try {
         $conn = conexionBdd();
         $conn->beginTransaction();
 
-        if ($accion === 'altaDept') {
-            regDep(
-                $conn,
-                $_POST["codDept"] ?? '',
-                $_POST["nomDept"] ?? ''
-            );
-            $mensaje = "Se ha dado de alta el nuevo departamento";
+        regEmp(
+            $conn,
+            $_POST["dniReg"] ?? '',
+            $_POST["nomReg"] ?? '',
+            $_POST["ap1Reg"] ?? '',
+            $_POST["ap2Reg"] ?? '',
+            $_POST["fechaReg"] ?? '',
+            $_POST["salReg"] ?? ''
+        );
+        $mensaje = "Se ha dado de alta al empleado";
 
-
-        } elseif ($accion === 'altaEmpleado') {
-            regEmp(
-                $conn,
-                $_POST["dniReg"] ?? '',
-                $_POST["nomReg"] ?? '',
-                $_POST["ap1Reg"] ?? '',
-                $_POST["ap2Reg"] ?? '',
-                $_POST["fechaReg"] ?? '',
-                $_POST["salReg"] ?? ''
-            );
-            $mensaje = "Se ha dado de alta al empleado";
-        }
         $conn->commit();
 
     } catch (PDOException $e) {
         if ($e->errorInfo[1] == 1062) {
-            if ($mensaje = ($accion === 'altaDept')) {
-                echo "El departamento ya existe.";
-            }else{
+            if ($mensaje = ($accion === 'altEmp')) {
                 echo "El empleado ya existe.";
             }
 
@@ -62,33 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
     <main>
-
-        <!-- DEPARTAMENTO -->
-        <div>
-            <h1>Departamento</h1>
-        </div>
-        <section>
-            <h2>Formulario Registro Empleado</h2>
-
-            <form name='registro' action=<?php echo $_SERVER["PHP_SELF"]; ?> method='post'>
-                <div>
-                    <div>
-                        <strong>Código departamento:</strong><br />
-                        <input type="text" name="codDept" required />
-                    </div>
-                    <div>
-                        <strong>Nombre departamento:</strong><br />
-                        <input type="text" name="nomDept" required />
-                    </div>
-                </div>
-                <div>
-                    <button type="submit" name="enviarReg" value="altaDept">Registrar departamento</button>
-                    <button type="reset">Limpiar formulario</button>
-                </div>
-            </form>
-        </section>
-
-        <!-- EMPLEADO -->
         <div>
             <h1>Empleado</h1>
         </div>
