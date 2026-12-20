@@ -1,4 +1,13 @@
 <?php
+
+function validacion($dato, $max = 255)
+{
+    $dato = trim($dato);
+    $dato = preg_replace('/[\x00-\x1F\x7F]/', '', $dato); // quita saltos de línea y caracteres de control
+    $dato = str_replace('##', '', $dato);                 // por si luego se usa en el fichero con delimitador
+    return mb_strcut($dato, 0, $max);                     // corta al tamaño del campo sin partir tildes
+}
+
 function agregar_alumno_fich($nombre, $apellido1, $apellido2, $fecnac, $localidad)
 {
     $f_nombre = str_pad($nombre, 40, " ", STR_PAD_RIGHT);
@@ -40,7 +49,6 @@ function agregar_alumno_delim($nombre, $apellido1, $apellido2, $fecnac, $localid
 function leer_alumnos_fich()
 {
 
-    $alumnos = array();
     $fichero = "../fichero1/alumnos1.txt";
 
     /*
@@ -54,16 +62,16 @@ function leer_alumnos_fich()
         return [];
     }
 
+    $alumnos = [];
+
     foreach ($lineas as $linea) {
-        $alumno = array(
+        $alumnos[] = [
             trim(substr($linea, 0, 40)),
             trim(substr($linea, 40, 41)),
             trim(substr($linea, 81, 42)),
             trim(substr($linea, 123, 10)),
             trim(substr($linea, 133, 27))
-        );
-        $alumnos[] = $alumno;
-
+        ];
     }
 
     return $alumnos;
@@ -111,11 +119,4 @@ function mostrar_n_lineas($fichero, $n)
     return array_slice($lineas, 0, $n);
 }
 
-function validacion($dato)
-{
-    $dato = trim($dato);
-    $dato = stripslashes($dato);
-    $dato = htmlspecialchars($dato);
-    return $dato;
-}
 ?>
