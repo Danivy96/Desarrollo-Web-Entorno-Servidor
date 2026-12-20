@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $jugadores = [];
     $manos = [];
     $puntuaciones = [];
+    $participantes = [];
 
 
     //contador de jugadores
@@ -29,25 +30,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $manos[$cont] = repartirC($baraja, $numCartas);
         $baraja = restarC($baraja, $numCartas);
         $puntuaciones[$cont] = puntuacion(($manos[$cont]));
+
+        //array con nombre, mano y puntos, que es lo que usan las funciones
+        $participantes[$cont] = [
+            "nombre" => $nombre,
+            "mano" => $manos[$cont],
+            "puntos" => $puntuaciones[$cont]
+        ];
     }
 
-    //$total = puntuacion($mano);
+    $validos = jugadoresValidos($participantes);
+    $ganadoresBoteMax = ganadoresPuntMax($validos);
 
-    $validos = jugadoresValidos(($validos));
-    $ganadoresBoteMax = ganadoresPuntMax($jugMax);
 
+    echo "<pre>";
 
     echo "Jugadores: ";
-    var_dump(infoJugador($jugadores));
-
-    echo "Válidos para premio: ";
-    var_dump(array_column($validos, "nombre", "nombre"));
-
-    echo "Ganadores del bote: ";
-    var_dump(array_column($ganadoresBoteMax, "nombre"));
-
-
-    //var_dump("Total: " . $total);
+    var_dump(infoJugador($participantes));
 
     foreach ($jugadores as $cont => $nombre) {
         if ($puntuaciones[$cont] < 7.5) {
@@ -61,25 +60,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             var_dump("Por ENCIMA de 7.5");
         }
     }
-    var_dump($validos);
-    var_dump($mejores);
-    var_dump($jugadoresGanadores);
+    echo "";
+    echo "Válidos para premio: ";
+    var_dump(infoJugador($validos));
 
-    echo "Jugadores válidos: ";
-    var_dump($validos);
-    var_dump(nombresConPuntos($validos, $jugadores, $puntuaciones));
 
-    echo "Mejor puntuación entre los válidos: ";
-    var_dump($mejores);
-    // Quién tiene esa puntuación (los que empatan a la mejor)
-    var_dump(nombresConPuntos($jugadoresGanadores, $jugadores, $puntuaciones));
+    echo "Ganadores del bote: ";
+    var_dump(infoJugador($ganadoresBoteMax));
 
-    echo "Ganadores:";
-    var_dump($jugadoresGanadores);
-    var_dump(nombresConPuntos($jugadoresGanadores, $jugadores, $puntuaciones));
+
+    echo "</pre>";
 }
 ?>
-
 <!doctype html>
 <html lang="es">
 

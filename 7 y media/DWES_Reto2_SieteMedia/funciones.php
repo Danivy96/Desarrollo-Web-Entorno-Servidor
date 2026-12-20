@@ -5,16 +5,18 @@ function crearBaraja()
 {
     $baraja = [];
 
-    foreach(["C", "D", "P", "T"] as $palo);
-    foreach  (["1", "2", "3", "4", "5", "6", "7", "J", "Q", "K"]as $figura);
-
-    $baraja[] = [
-        "carta" => $figura . $palo,
-        "valor" => valorC($figura)
-    ];
+    foreach (["C", "D", "P", "T"] as $palo) {
+        foreach (["1", "2", "3", "4", "5", "6", "7", "J", "Q", "K"] as $figura) {
+            $baraja[] = [
+                "carta" => $figura . $palo,
+                "valor" => valorC($figura)
+            ];
+        }
+    }
     shuffle($baraja); //mezcla la baraja generada, igual que el bombo
     return $baraja;
 }
+
 
 //para poner los valorers a las cartas, 
 function valorC($figura)
@@ -145,9 +147,8 @@ function iniciales($nombre)
 {
     $iniciales = "";
     foreach (explode(" ", $nombre) as $palabra) {
-        $iniciales .= strtoupper(substr($palabra, 0, 1));
+        $iniciales .= mb_strtoupper(mb_substr($palabra, 0, 1));
     }
     return $iniciales;
 }
 
-?>
